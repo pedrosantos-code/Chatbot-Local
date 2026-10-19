@@ -93,6 +93,13 @@ def confirmar_exclusao_conversa(session_id: str) -> None:
 # --- CSS Avançado para Fundir as Colunas numa Única Caixa Contínua ---
 st.markdown("""
 <style>
+    [data-testid="stMainBlockContainer"] {
+        width: 100%;
+        max-width: 1100px;
+        padding-left: clamp(1rem, 4vw, 3rem);
+        padding-right: clamp(1rem, 4vw, 3rem);
+    }
+
     /* Estilo do Medidor de Desempenho no Canto Superior Direito */
     .medidor-box {
         padding: 8px 12px;
@@ -105,6 +112,7 @@ st.markdown("""
         border: 1px solid rgba(255, 255, 255, 0.1);
         background-color: rgba(255, 255, 255, 0.03);
         min-width: 190px;
+        max-width: 100%;
     }
 
     .medidor-legenda {
@@ -170,6 +178,55 @@ st.markdown("""
 
     [data-testid="stSidebar"] [data-testid="stHorizontalBlock"]:has(> [data-testid="column"] div.stButton) div.stButton > button:hover {
         background-color: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] {
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 768px) {
+        [data-testid="stMainBlockContainer"] {
+            padding: 1.25rem 1rem 5rem;
+        }
+
+        [data-testid="stMain"] [data-testid="stHorizontalBlock"] {
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+            flex: 1 1 100%;
+            min-width: 100%;
+        }
+
+        .medidor-box {
+            float: none;
+            display: block;
+            width: 100%;
+            min-width: 0;
+            margin-top: 0;
+        }
+
+        [data-testid="stMain"] h1 {
+            font-size: clamp(1.75rem, 7vw, 2.5rem);
+        }
+
+        [data-testid="stMain"] button,
+        [data-testid="stSidebar"] button {
+            min-height: 44px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        [data-testid="stMainBlockContainer"] {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+
+        [data-testid="stChatMessage"] {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
     }
 </style>
 """, unsafe_allow_html=True)
