@@ -24,7 +24,9 @@ uvicorn backend:app --host 127.0.0.1 --port 8000
 streamlit run app.py
 ```
 
-O aplicativo se comunica apenas com o backend local em `127.0.0.1`. Depois de instalar Python e as dependências, pode ser usado sem internet.
+Por padrão, a interface usa o backend em `http://127.0.0.1:8000`. Para apontar para outro backend, defina a variável `CHATBOT_API_URL` antes de iniciar o Streamlit.
+
+Com a configuração padrão, o aplicativo se comunica apenas com o backend local em `127.0.0.1`; depois de instalar Python e as dependências, pode ser usado sem internet.
 
 ## Como o aprendizado funciona
 
