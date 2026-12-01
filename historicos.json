@@ -1,1 +1,16 @@
-{}
+{
+    "fe5d047e-ab59-47bb-b3dd-b98491e7f7ea": {
+        "titulo": "Receita Chocolate Fácil Rápido",
+        "mensagens": [
+            {
+                "role": "user",
+                "content": "Receita de chocolate. Fácil e rápido"
+            },
+            {
+                "role": "assistant",
+                "content": "Ainda não sei responder isso. Você pode me ensinar uma resposta abaixo."
+            }
+        ],
+        "pergunta_pendente": "Receita de chocolate. Fácil e rápido"
+    }
+}
