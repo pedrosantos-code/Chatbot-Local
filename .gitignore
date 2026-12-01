@@ -10,7 +10,8 @@ __pycache__/
 .vscode/
 
 # Arquivos de cache do Streamlit
-.streamlit/
+.streamlit/*
+!.streamlit/config.toml
 
 # Arquivos de sistema do Windows
 Thumbs.db

@@ -12,7 +12,7 @@ st.set_page_config(
     page_icon=(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
         '<defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">'
-        '<stop stop-color="#176c70"/><stop offset="1" stop-color="#218b81"/>'
+        '<stop stop-color="#244879"/><stop offset="1" stop-color="#4777b5"/>'
         '</linearGradient></defs>'
         '<rect width="64" height="64" rx="15" fill="url(#brand)"/>'
         '<path d="M32 13v38M13 32h38M18.5 18.5l27 27M45.5 18.5l-27 27" '
@@ -116,8 +116,10 @@ def confirmar_exclusao_conversa(session_id: str) -> None:
 st.markdown("""
 <style>
     :root {
-        --forest: #173d32;
-        --lime: #d7f59b;
+        --brand: light-dark(#315f9f, #416eac);
+        --brand-highlight: light-dark(#315f9f, #95baff);
+        --brand-hover: light-dark(#254b7d, #355f97);
+        --brand-glow: light-dark(rgba(49, 95, 159, 0.12), rgba(111, 157, 232, 0.14));
     }
 
     [data-testid="stMainMenuItem-theme-System"] {
@@ -129,7 +131,7 @@ st.markdown("""
         background-image:
             radial-gradient(
                 ellipse at 82% 0%,
-                light-dark(rgba(31, 153, 145, 0.12), rgba(54, 190, 169, 0.13)),
+                var(--brand-glow),
                 transparent 34rem
             ),
             linear-gradient(
@@ -171,7 +173,7 @@ st.markdown("""
         background:
             radial-gradient(
                 ellipse at 12% 0%,
-                light-dark(rgba(31, 153, 145, 0.09), rgba(54, 190, 169, 0.1)),
+                var(--brand-glow),
                 transparent 28rem
             ),
             linear-gradient(
@@ -204,7 +206,7 @@ st.markdown("""
         background:
             radial-gradient(
                 circle at 100% 0%,
-                light-dark(rgba(31, 153, 145, 0.12), rgba(54, 190, 169, 0.13)),
+                var(--brand-glow),
                 transparent 55%
             ),
             linear-gradient(
@@ -221,12 +223,12 @@ st.markdown("""
         width: 44px;
         height: 44px;
         place-items: center;
-        border: 1px solid light-dark(rgba(32, 132, 125, 0.24), rgba(103, 230, 198, 0.24));
+        border: 1px solid color-mix(in srgb, var(--brand-highlight) 24%, transparent);
         border-radius: 15px;
         background: linear-gradient(
             145deg,
-            light-dark(#218b81, #205d58),
-            light-dark(#176c70, #143f49)
+            var(--brand),
+            #4777b5
         );
         color: #effbf7;
         font-size: 1.35rem;
@@ -291,7 +293,7 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] button:hover {
-        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 48%, CanvasText);
+        border-color: color-mix(in srgb, var(--brand-highlight) 48%, CanvasText);
         background: color-mix(in srgb, CanvasText 10%, transparent);
         color: CanvasText;
         transform: translateY(-1px);
@@ -299,12 +301,12 @@ st.markdown("""
 
     [data-testid="stSidebar"] .st-key-new_conversation button[kind="primary"] {
         min-height: 46px;
-        border-color: light-dark(#176c70, #205d58);
+        border-color: var(--brand);
         border-radius: 15px;
         background: linear-gradient(
             110deg,
-            light-dark(#176c70, #205d58),
-            light-dark(#218b81, #26766c)
+            var(--brand),
+            #4777b5
         );
         color: #fff;
         font-weight: 700;
@@ -316,11 +318,11 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] .st-key-new_conversation button[kind="primary"]:hover {
-        border-color: light-dark(#135e64, #287d71);
+        border-color: var(--brand-hover);
         background: linear-gradient(
             110deg,
-            light-dark(#135e64, #287d71),
-            light-dark(#1a7d79, #32927e)
+            var(--brand-hover),
+            var(--brand)
         );
         color: #fff;
         box-shadow: 0 10px 22px light-dark(rgba(23, 45, 64, 0.18), rgba(0, 0, 0, 0.25));
@@ -346,9 +348,9 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] [data-testid="stHorizontalBlock"]:has([class*="st-key-select_"] button[kind="primary"]) {
-        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 40%, CanvasText 10%);
-        background: color-mix(in srgb, light-dark(#16867f, #55cbb4) 10%, Canvas);
-        box-shadow: inset 3px 0 0 light-dark(#16867f, #55cbb4);
+        border-color: color-mix(in srgb, var(--brand-highlight) 40%, CanvasText 10%);
+        background: color-mix(in srgb, var(--brand-highlight) 10%, Canvas);
+        box-shadow: inset 3px 0 0 var(--brand-highlight);
     }
 
     [data-testid="stSidebar"] [data-testid="stHorizontalBlock"]:has([class*="st-key-select_"]) button {
@@ -395,8 +397,8 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] input:focus {
-        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 70%, CanvasText);
-        box-shadow: 0 0 0 3px color-mix(in srgb, light-dark(#16867f, #55cbb4) 18%, transparent);
+        border-color: color-mix(in srgb, var(--brand-highlight) 70%, CanvasText);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-highlight) 18%, transparent);
     }
 
     [data-testid="stSidebar"] input::placeholder {
@@ -413,7 +415,7 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] [data-testid="stExpander"]:hover {
-        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 32%, CanvasText 10%);
+        border-color: color-mix(in srgb, var(--brand-highlight) 32%, CanvasText 10%);
         background: color-mix(in srgb, CanvasText 5%, transparent);
     }
 
@@ -431,7 +433,7 @@ st.markdown("""
         background:
             radial-gradient(
                 circle at 82% 22%,
-                light-dark(rgba(74, 175, 177, 0.2), rgba(72, 196, 177, 0.16)),
+                light-dark(rgba(74, 132, 205, 0.2), rgba(92, 150, 225, 0.16)),
                 transparent 17rem
             ),
             linear-gradient(
@@ -449,11 +451,11 @@ st.markdown("""
         bottom: -11rem;
         width: 24rem;
         height: 24rem;
-        border: 1px solid light-dark(rgba(37, 145, 151, 0.16), rgba(111, 220, 207, 0.14));
+        border: 1px solid light-dark(rgba(49, 95, 159, 0.16), rgba(130, 173, 243, 0.14));
         border-radius: 50%;
         box-shadow:
-            0 0 0 2.2rem light-dark(rgba(37, 145, 151, 0.035), rgba(111, 220, 207, 0.035)),
-            0 0 0 4.4rem light-dark(rgba(37, 145, 151, 0.025), rgba(111, 220, 207, 0.025));
+            0 0 0 2.2rem light-dark(rgba(49, 95, 159, 0.035), rgba(130, 173, 243, 0.035)),
+            0 0 0 4.4rem light-dark(rgba(49, 95, 159, 0.025), rgba(130, 173, 243, 0.025));
         content: "";
         pointer-events: none;
     }
@@ -473,7 +475,7 @@ st.markdown("""
         align-items: center;
         gap: 0.55rem;
         margin-bottom: 1.15rem;
-        color: light-dark(#087f78, #67e6c6);
+        color: var(--brand-highlight);
         font-size: 0.68rem;
         font-weight: 700;
         letter-spacing: 0.15em;
@@ -484,8 +486,8 @@ st.markdown("""
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: light-dark(#0a9c8b, #67e6c6);
-        box-shadow: 0 0 14px light-dark(rgba(10, 156, 139, 0.45), rgba(103, 230, 198, 0.65));
+        background: var(--brand-highlight);
+        box-shadow: 0 0 14px color-mix(in srgb, var(--brand-highlight) 60%, transparent);
     }
 
     .hero-title {
@@ -504,8 +506,8 @@ st.markdown("""
         background: linear-gradient(
             105deg,
             light-dark(#13253b, #fbfcff) 0%,
-            light-dark(#2b5361, #dce9f2) 55%,
-            light-dark(#168e83, #a5e5d2) 100%
+            light-dark(#315f9f, #dce9f2) 55%,
+            light-dark(#4e79b1, #b7d0ff) 100%
         );
         background-clip: text;
         -webkit-background-clip: text;
@@ -558,7 +560,7 @@ st.markdown("""
     }
 
     .hero-stat-number small {
-        color: light-dark(#087f78, #bceecf);
+        color: var(--brand-highlight);
         font-size: 1rem;
         letter-spacing: 0;
     }
@@ -574,7 +576,11 @@ st.markdown("""
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #36c7a6, #8bdc9a);
+        background: linear-gradient(
+            90deg,
+            light-dark(#5686c6, #5c85c0),
+            light-dark(#a5c7f7, #b2ccf2)
+        );
     }
 
     .hero-stat-foot {
@@ -692,9 +698,9 @@ st.markdown("""
     }
 
     [data-testid="stChatInput"]:focus-within {
-        border-color: light-dark(#218b81, #55cbb4);
+        border-color: var(--brand-highlight);
         box-shadow:
-            0 0 0 3px color-mix(in srgb, light-dark(#218b81, #55cbb4) 18%, transparent),
+            0 0 0 3px color-mix(in srgb, var(--brand-highlight) 18%, transparent),
             0 12px 35px light-dark(rgba(23, 45, 64, 0.12), rgba(0, 0, 0, 0.3));
     }
 
@@ -716,8 +722,8 @@ st.markdown("""
         border-radius: 12px;
         background: linear-gradient(
             135deg,
-            light-dark(#176c70, #205d58),
-            light-dark(#218b81, #26766c)
+            var(--brand-hover),
+            var(--brand)
         );
         color: #fff;
         transition: filter 160ms ease, transform 160ms ease;

@@ -1,0 +1,7 @@
+[theme.light]
+primaryColor = "#315F9F"
+linkColor = "#315F9F"
+
+[theme.dark]
+primaryColor = "#416EAC"
+linkColor = "#95BAFF"
