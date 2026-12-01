@@ -32,6 +32,8 @@ No Streamlit Community Cloud, abra **App settings → Secrets** e informe a URL 
 CHATBOT_API_URL = "https://seu-backend.onrender.com"
 ```
 
+Instâncias gratuitas do Render podem levar mais de 50 segundos para acordar após um período sem uso. A interface aguarda até 90 segundos ao carregar o histórico.
+
 Com a configuração padrão, o aplicativo se comunica apenas com o backend local em `127.0.0.1`; depois de instalar Python e as dependências, pode ser usado sem internet.
 
 ## Como o aprendizado funciona

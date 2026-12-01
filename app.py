@@ -24,6 +24,7 @@ API_URL = (
     or SECRET_API_URL
     or "http://127.0.0.1:8000"
 ).rstrip("/")
+HISTORY_REQUEST_TIMEOUT = (5, 90)
 
 
 def iniciar_conversa_nova() -> None:
@@ -734,7 +735,10 @@ if st.sidebar.button(
 st.sidebar.markdown("---")
 
 try:
-    res = requests.get(f"{API_URL}/historicos", timeout=5)
+    res = requests.get(
+        f"{API_URL}/historicos",
+        timeout=HISTORY_REQUEST_TIMEOUT,
+    )
     res.raise_for_status()
     historicos = res.json()
 except requests.RequestException as erro:
