@@ -4,6 +4,7 @@ import os
 
 import requests
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 # Configuração da página
 st.set_page_config(
@@ -13,7 +14,16 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-API_URL = os.getenv("CHATBOT_API_URL", "http://127.0.0.1:8000").rstrip("/")
+try:
+    SECRET_API_URL = st.secrets.get("CHATBOT_API_URL", "")
+except StreamlitSecretNotFoundError:
+    SECRET_API_URL = ""
+
+API_URL = (
+    os.getenv("CHATBOT_API_URL")
+    or SECRET_API_URL
+    or "http://127.0.0.1:8000"
+).rstrip("/")
 
 
 def iniciar_conversa_nova() -> None:
@@ -727,9 +737,15 @@ try:
     res = requests.get(f"{API_URL}/historicos", timeout=5)
     res.raise_for_status()
     historicos = res.json()
-except requests.RequestException as e:
+except requests.RequestException as erro:
     historicos = {}
-    st.sidebar.warning(f"Não foi possível carregar o histórico: {e}")
+    st.sidebar.warning(
+        "Verifique `CHATBOT_API_URL` e se o serviço FastAPI está ativo.",
+        title="Histórico indisponível",
+        icon=":material/cloud_off:",
+    )
+    with st.sidebar.expander("Detalhes da conexão"):
+        st.code(str(erro))
 
 st.sidebar.markdown(
     f'<div class="sidebar-section"><span>Histórico</span>'

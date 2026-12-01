@@ -24,7 +24,13 @@ uvicorn backend:app --host 127.0.0.1 --port 8000
 streamlit run app.py
 ```
 
-Por padrão, a interface usa o backend em `http://127.0.0.1:8000`. Para apontar para outro backend, defina a variável `CHATBOT_API_URL` antes de iniciar o Streamlit.
+Por padrão, a interface usa o backend em `http://127.0.0.1:8000`. Para apontar para outro backend, defina `CHATBOT_API_URL` no ambiente ou nos Secrets do Streamlit.
+
+No Streamlit Community Cloud, abra **App settings → Secrets** e informe a URL pública do backend FastAPI:
+
+```toml
+CHATBOT_API_URL = "https://seu-backend.onrender.com"
+```
 
 Com a configuração padrão, o aplicativo se comunica apenas com o backend local em `127.0.0.1`; depois de instalar Python e as dependências, pode ser usado sem internet.
 
