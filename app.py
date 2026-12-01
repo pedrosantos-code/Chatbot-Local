@@ -116,7 +116,19 @@ st.markdown("""
     }
 
     .stApp {
-        background-image: radial-gradient(ellipse at 82% 0%, rgba(216, 236, 199, 0.16), transparent 34rem);
+        background-color: light-dark(#f2f5f7, #0b1019);
+        background-image:
+            radial-gradient(
+                ellipse at 82% 0%,
+                light-dark(rgba(31, 153, 145, 0.12), rgba(54, 190, 169, 0.13)),
+                transparent 34rem
+            ),
+            linear-gradient(
+                180deg,
+                light-dark(#f8fafb, #0d121c),
+                light-dark(#edf1f4, #111723)
+            );
+        background-attachment: fixed;
         color: inherit;
     }
 
@@ -124,8 +136,8 @@ st.markdown("""
         background: linear-gradient(
             180deg,
             transparent 0%,
-            color-mix(in srgb, Canvas 96%, transparent) 10%,
-            Canvas 24%
+            light-dark(rgba(237, 241, 244, 0.94), rgba(11, 16, 25, 0.92)) 18%,
+            light-dark(#edf1f4, #111723) 100%
         ) !important;
     }
 
@@ -147,11 +159,17 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] {
-        background: linear-gradient(
-            165deg,
-            color-mix(in srgb, Canvas 90%, #d7f59b 10%) 0%,
-            color-mix(in srgb, Canvas 96%, #193c32 4%) 100%
-        );
+        background:
+            radial-gradient(
+                ellipse at 12% 0%,
+                light-dark(rgba(31, 153, 145, 0.09), rgba(54, 190, 169, 0.1)),
+                transparent 28rem
+            ),
+            linear-gradient(
+                165deg,
+                light-dark(#f8fafb, #111a25) 0%,
+                light-dark(#edf2f5, #0d121c) 100%
+            );
         border-right: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
     }
 
@@ -175,9 +193,17 @@ st.markdown("""
         border: 1px solid color-mix(in srgb, CanvasText 9%, transparent);
         border-radius: 20px;
         background:
-            radial-gradient(circle at 100% 0%, color-mix(in srgb, #d7f59b 12%, transparent), transparent 55%),
-            color-mix(in srgb, Canvas 94%, CanvasText 6%);
-        box-shadow: 0 10px 24px rgba(28, 54, 39, 0.045);
+            radial-gradient(
+                circle at 100% 0%,
+                light-dark(rgba(31, 153, 145, 0.12), rgba(54, 190, 169, 0.13)),
+                transparent 55%
+            ),
+            linear-gradient(
+                135deg,
+                light-dark(#ffffff, #17212d),
+                light-dark(#f0f4f6, #121a27)
+            );
+        box-shadow: 0 10px 24px light-dark(rgba(23, 45, 64, 0.06), rgba(0, 0, 0, 0.18));
     }
 
     .sidebar-mark {
@@ -186,12 +212,16 @@ st.markdown("""
         width: 44px;
         height: 44px;
         place-items: center;
-        border: 1px solid rgba(215, 245, 155, 0.24);
+        border: 1px solid light-dark(rgba(32, 132, 125, 0.24), rgba(103, 230, 198, 0.24));
         border-radius: 15px;
-        background: linear-gradient(145deg, #214b3a, #15382f);
-        color: #e6f4ce;
+        background: linear-gradient(
+            145deg,
+            light-dark(#218b81, #205d58),
+            light-dark(#176c70, #143f49)
+        );
+        color: #effbf7;
         font-size: 1.35rem;
-        box-shadow: 0 5px 12px rgba(19, 54, 39, 0.18);
+        box-shadow: 0 5px 12px light-dark(rgba(23, 45, 64, 0.14), rgba(0, 0, 0, 0.2));
     }
 
     .sidebar-brand strong {
@@ -252,7 +282,7 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] button:hover {
-        border-color: color-mix(in srgb, #739879 48%, CanvasText);
+        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 48%, CanvasText);
         background: color-mix(in srgb, CanvasText 10%, transparent);
         color: CanvasText;
         transform: translateY(-1px);
@@ -260,12 +290,16 @@ st.markdown("""
 
     [data-testid="stSidebar"] .st-key-new_conversation button[kind="primary"] {
         min-height: 46px;
-        border-color: #173d32;
+        border-color: light-dark(#176c70, #205d58);
         border-radius: 15px;
-        background: linear-gradient(110deg, #173d32, #245740);
+        background: linear-gradient(
+            110deg,
+            light-dark(#176c70, #205d58),
+            light-dark(#218b81, #26766c)
+        );
         color: #fff;
         font-weight: 700;
-        box-shadow: 0 8px 18px rgba(23, 61, 50, 0.16);
+        box-shadow: 0 8px 18px light-dark(rgba(23, 45, 64, 0.14), rgba(0, 0, 0, 0.2));
     }
 
     [data-testid="stSidebar"] .st-key-new_conversation button[kind="primary"] p {
@@ -273,10 +307,14 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] .st-key-new_conversation button[kind="primary"]:hover {
-        border-color: #285d46;
-        background: linear-gradient(110deg, #1d4b39, #2d694e);
+        border-color: light-dark(#135e64, #287d71);
+        background: linear-gradient(
+            110deg,
+            light-dark(#135e64, #287d71),
+            light-dark(#1a7d79, #32927e)
+        );
         color: #fff;
-        box-shadow: 0 10px 22px rgba(23, 61, 50, 0.22);
+        box-shadow: 0 10px 22px light-dark(rgba(23, 45, 64, 0.18), rgba(0, 0, 0, 0.25));
     }
 
     [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] {
@@ -299,9 +337,9 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] [data-testid="stHorizontalBlock"]:has([class*="st-key-select_"] button[kind="primary"]) {
-        border-color: color-mix(in srgb, #739879 40%, CanvasText 10%);
-        background: color-mix(in srgb, #a9d39b 13%, Canvas);
-        box-shadow: inset 3px 0 0 #739879;
+        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 40%, CanvasText 10%);
+        background: color-mix(in srgb, light-dark(#16867f, #55cbb4) 10%, Canvas);
+        box-shadow: inset 3px 0 0 light-dark(#16867f, #55cbb4);
     }
 
     [data-testid="stSidebar"] [data-testid="stHorizontalBlock"]:has([class*="st-key-select_"]) button {
@@ -348,8 +386,8 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] input:focus {
-        border-color: color-mix(in srgb, #739879 70%, CanvasText);
-        box-shadow: 0 0 0 3px color-mix(in srgb, #739879 18%, transparent);
+        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 70%, CanvasText);
+        box-shadow: 0 0 0 3px color-mix(in srgb, light-dark(#16867f, #55cbb4) 18%, transparent);
     }
 
     [data-testid="stSidebar"] input::placeholder {
@@ -361,12 +399,12 @@ st.markdown("""
         border: 1px solid color-mix(in srgb, CanvasText 11%, transparent);
         border-radius: 15px;
         background: color-mix(in srgb, CanvasText 3%, transparent);
-        box-shadow: 0 4px 12px rgba(28, 54, 39, 0.025);
+        box-shadow: 0 4px 12px light-dark(rgba(23, 45, 64, 0.035), rgba(0, 0, 0, 0.12));
         transition: border-color 160ms ease, background 160ms ease;
     }
 
     [data-testid="stSidebar"] [data-testid="stExpander"]:hover {
-        border-color: color-mix(in srgb, #739879 32%, CanvasText 10%);
+        border-color: color-mix(in srgb, light-dark(#16867f, #55cbb4) 32%, CanvasText 10%);
         background: color-mix(in srgb, CanvasText 5%, transparent);
     }
 
@@ -379,12 +417,21 @@ st.markdown("""
         gap: 2rem;
         overflow: hidden;
         padding: clamp(1.7rem, 4vw, 3rem);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid light-dark(rgba(25, 49, 70, 0.1), rgba(255, 255, 255, 0.1));
         border-radius: 28px;
         background:
-            radial-gradient(circle at 82% 22%, rgba(215, 245, 155, 0.16), transparent 17rem),
-            linear-gradient(125deg, #173d32 0%, #1c4939 56%, #285a44 100%);
-        box-shadow: 0 22px 60px rgba(30, 66, 49, 0.16);
+            radial-gradient(
+                circle at 82% 22%,
+                light-dark(rgba(74, 175, 177, 0.2), rgba(72, 196, 177, 0.16)),
+                transparent 17rem
+            ),
+            linear-gradient(
+                125deg,
+                light-dark(#fbfdfd, #132128) 0%,
+                light-dark(#f5f8fa, #111923) 56%,
+                light-dark(#eaf0f6, #151927) 100%
+            );
+        box-shadow: 0 22px 60px light-dark(rgba(23, 45, 64, 0.14), rgba(0, 0, 0, 0.28));
     }
 
     .hero-card::after {
@@ -393,9 +440,11 @@ st.markdown("""
         bottom: -11rem;
         width: 24rem;
         height: 24rem;
-        border: 1px solid rgba(215, 245, 155, 0.13);
+        border: 1px solid light-dark(rgba(37, 145, 151, 0.16), rgba(111, 220, 207, 0.14));
         border-radius: 50%;
-        box-shadow: 0 0 0 2.2rem rgba(215, 245, 155, 0.035), 0 0 0 4.4rem rgba(215, 245, 155, 0.025);
+        box-shadow:
+            0 0 0 2.2rem light-dark(rgba(37, 145, 151, 0.035), rgba(111, 220, 207, 0.035)),
+            0 0 0 4.4rem light-dark(rgba(37, 145, 151, 0.025), rgba(111, 220, 207, 0.025));
         content: "";
         pointer-events: none;
     }
@@ -415,7 +464,7 @@ st.markdown("""
         align-items: center;
         gap: 0.55rem;
         margin-bottom: 1.15rem;
-        color: #d7f59b;
+        color: light-dark(#087f78, #67e6c6);
         font-size: 0.68rem;
         font-weight: 700;
         letter-spacing: 0.15em;
@@ -426,14 +475,14 @@ st.markdown("""
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #d7f59b;
-        box-shadow: 0 0 14px rgba(215, 245, 155, 0.8);
+        background: light-dark(#0a9c8b, #67e6c6);
+        box-shadow: 0 0 14px light-dark(rgba(10, 156, 139, 0.45), rgba(103, 230, 198, 0.65));
     }
 
     .hero-title {
         max-width: 680px;
         margin: 0;
-        color: #fff !important;
+        color: light-dark(#142337, #fff) !important;
         font-family: Georgia, "Times New Roman", serif;
         font-size: clamp(2.4rem, 5vw, 4.35rem);
         font-weight: 400;
@@ -443,7 +492,12 @@ st.markdown("""
 
     .hero-gradient-line {
         display: inline-block;
-        background: linear-gradient(105deg, #fbfbf3 0%, #e8f4cf 48%, #a8d584 100%);
+        background: linear-gradient(
+            105deg,
+            light-dark(#13253b, #fbfcff) 0%,
+            light-dark(#2b5361, #dce9f2) 55%,
+            light-dark(#168e83, #a5e5d2) 100%
+        );
         background-clip: text;
         -webkit-background-clip: text;
         color: transparent !important;
@@ -462,7 +516,7 @@ st.markdown("""
     .hero-description {
         max-width: 540px;
         margin: 1.2rem 0 0;
-        color: #d1ded4;
+        color: light-dark(#52667a, #c2ccd8);
         font-size: 0.96rem;
         line-height: 1.7;
     }
@@ -470,15 +524,15 @@ st.markdown("""
     .hero-stat {
         flex: 0 0 215px;
         padding: 1.25rem;
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        border: 1px solid light-dark(rgba(26, 50, 72, 0.13), rgba(255, 255, 255, 0.16));
         border-radius: 18px;
-        background: rgba(9, 32, 24, 0.25);
+        background: light-dark(rgba(255, 255, 255, 0.62), rgba(9, 18, 30, 0.38));
         backdrop-filter: blur(12px);
     }
 
     .hero-stat-label,
     .hero-stat-foot {
-        color: #bed0c2;
+        color: light-dark(#63768a, #c2ccd8);
         font-size: 0.65rem;
         font-weight: 700;
         letter-spacing: 0.1em;
@@ -487,7 +541,7 @@ st.markdown("""
 
     .hero-stat-number {
         margin: 0.55rem 0 0.8rem;
-        color: white;
+        color: light-dark(#142337, #fff);
         font-size: 2.6rem;
         font-weight: 600;
         letter-spacing: -0.07em;
@@ -495,7 +549,7 @@ st.markdown("""
     }
 
     .hero-stat-number small {
-        color: #d7f59b;
+        color: light-dark(#087f78, #bceecf);
         font-size: 1rem;
         letter-spacing: 0;
     }
@@ -504,21 +558,21 @@ st.markdown("""
         height: 5px;
         overflow: hidden;
         border-radius: 99px;
-        background: rgba(255, 255, 255, 0.14);
+        background: light-dark(rgba(23, 45, 64, 0.12), rgba(255, 255, 255, 0.14));
     }
 
     .hero-progress span {
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #d7f59b, #9bd98a);
+        background: linear-gradient(90deg, #36c7a6, #8bdc9a);
     }
 
     .hero-stat-foot {
         display: flex;
         justify-content: space-between;
         margin-top: 0.65rem;
-        color: #d1ded4;
+        color: light-dark(#52667a, #c2ccd8);
         font-weight: 500;
         letter-spacing: 0.02em;
         text-transform: none;
@@ -621,24 +675,48 @@ st.markdown("""
     }
 
     [data-testid="stChatInput"] {
-        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
         border-radius: 18px;
-        box-shadow: 0 12px 35px rgba(34, 55, 42, 0.1);
+        background: light-dark(rgba(248, 250, 251, 0.92), rgba(17, 26, 37, 0.94));
+        box-shadow: 0 12px 35px light-dark(rgba(23, 45, 64, 0.1), rgba(0, 0, 0, 0.28));
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    [data-testid="stChatInput"]:focus-within {
+        border-color: light-dark(#218b81, #55cbb4);
+        box-shadow:
+            0 0 0 3px color-mix(in srgb, light-dark(#218b81, #55cbb4) 18%, transparent),
+            0 12px 35px light-dark(rgba(23, 45, 64, 0.12), rgba(0, 0, 0, 0.3));
     }
 
     [data-testid="stChatInput"] > div {
         border-radius: inherit;
-        background: Canvas !important;
+        border: 0 !important;
+        background: light-dark(#f8fafb, #111a25) !important;
     }
 
     [data-testid="stChatInput"] textarea {
-        color: inherit;
+        color: CanvasText;
+    }
+
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: color-mix(in srgb, CanvasText 58%, transparent);
     }
 
     [data-testid="stChatInput"] button {
         border-radius: 12px;
-        background: var(--forest);
-        color: white;
+        background: linear-gradient(
+            135deg,
+            light-dark(#176c70, #205d58),
+            light-dark(#218b81, #26766c)
+        );
+        color: #fff;
+        transition: filter 160ms ease, transform 160ms ease;
+    }
+
+    [data-testid="stChatInput"] button:hover:not(:disabled) {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
     }
 
     [data-testid="stMain"] button,
