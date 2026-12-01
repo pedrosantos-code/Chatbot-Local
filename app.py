@@ -348,8 +348,8 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] [data-testid="stHorizontalBlock"]:has([class*="st-key-select_"] button[kind="primary"]) {
-        border-color: color-mix(in srgb, var(--brand-highlight) 40%, CanvasText 10%);
-        background: color-mix(in srgb, var(--brand-highlight) 10%, Canvas);
+        border-color: color-mix(in srgb, var(--brand-highlight) 48%, CanvasText 10%);
+        background: color-mix(in srgb, var(--brand-highlight) 14%, Canvas);
         box-shadow: inset 3px 0 0 var(--brand-highlight);
     }
 
@@ -786,21 +786,17 @@ st.markdown("""
 
     @media (min-width: 601px) and (max-width: 900px) {
         .welcome-flow {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        .welcome-step:nth-child(odd) {
+        .welcome-step {
+            padding: 1.1rem 0.75rem 1.1rem 0;
+        }
+
+        .welcome-step + .welcome-step {
             padding-left: 0;
-            border-left: 0;
-        }
-
-        .welcome-step:nth-child(even) {
             padding-left: 1.1rem;
             border-left: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-        }
-
-        .welcome-step:nth-child(n + 3) {
-            border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
         }
     }
 
@@ -887,7 +883,7 @@ conversas_filtradas = {
 
 if conversas_filtradas:
     for sid, dados in conversas_filtradas.items():
-        col_titulo, col_deletar = st.sidebar.columns([0.82, 0.18], gap=None)
+        col_titulo, col_deletar = st.sidebar.columns([0.84, 0.16], gap=None)
         titulo_sessao = dados.get("titulo", "Conversa sem título")
 
         if col_titulo.button(
