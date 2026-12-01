@@ -110,11 +110,6 @@ def buscar_correspondencias(pergunta: str, respostas: list) -> list[Corresponden
     return sorted(por_resposta.values(), key=lambda item: item["pontuacao"], reverse=True)
 
 
-def buscar_melhor_correspondencia(pergunta: str, respostas: list) -> dict | None:
-    correspondencias = buscar_correspondencias(pergunta, respostas)
-    return correspondencias[0] if correspondencias else None
-
-
 def correspondencias_ambiguas(
     correspondencias: list[Correspondencia],
 ) -> list[Correspondencia]:
@@ -155,15 +150,6 @@ def encontrar_resposta_base(
             return item
     return None
 
-
-def buscar_resposta(pergunta: str, respostas: list) -> str | None:
-    correspondencias = buscar_correspondencias(pergunta, respostas)
-    if correspondencias_ambiguas(correspondencias):
-        return None
-    correspondencia = correspondencias[0] if correspondencias else None
-    if correspondencia and correspondencia["pontuacao"] >= LIMIAR_RESPOSTA_DIRETA:
-        return correspondencia["resposta"]
-    return None
 
 STOPWORDS_TITULO = {
     "a", "agora", "ai", "ainda", "algo", "algum", "alguma", "as", "ate", "bem",

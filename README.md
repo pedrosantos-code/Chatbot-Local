@@ -6,11 +6,12 @@ Chatbot pessoal feito com Streamlit e FastAPI. As conversas e respostas ensinada
 
 ## Executar no Windows
 
-Instale as dependências uma vez, com internet:
+Crie e ative o ambiente virtual e instale as dependências uma vez, com internet:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
 Depois, em dois terminais, inicie o backend e a interface:
@@ -20,7 +21,7 @@ uvicorn backend:app --host 127.0.0.1 --port 8000
 ```
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 streamlit run app.py
 ```
 
@@ -33,6 +34,8 @@ CHATBOT_API_URL = "https://seu-backend.onrender.com"
 ```
 
 Instâncias gratuitas do Render podem levar mais de 50 segundos para acordar após um período sem uso. A interface aguarda até 90 segundos ao carregar o histórico.
+
+**Atenção:** o backend ainda não exige autenticação. Qualquer pessoa com acesso à URL pode ler, alterar ou apagar respostas e históricos, além de baixar o backup. Não exponha dados pessoais em uma instância pública antes de proteger a API.
 
 Com a configuração padrão, o aplicativo se comunica apenas com o backend local em `127.0.0.1`; depois de instalar Python e as dependências, pode ser usado sem internet.
 
@@ -55,7 +58,7 @@ Abra **Base de respostas e backup** para selecionar uma resposta, editar as perg
 Com as dependências instaladas, execute na pasta do projeto:
 
 ```powershell
-.\venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 Os testes usam arquivos temporários; não alteram os dados reais do projeto.

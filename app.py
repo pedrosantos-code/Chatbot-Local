@@ -9,9 +9,18 @@ from streamlit.errors import StreamlitSecretNotFoundError
 # Configuração da página
 st.set_page_config(
     page_title="Chatbot Local",
-    page_icon="✳️",
+    page_icon=(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        '<defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">'
+        '<stop stop-color="#176c70"/><stop offset="1" stop-color="#218b81"/>'
+        '</linearGradient></defs>'
+        '<rect width="64" height="64" rx="15" fill="url(#brand)"/>'
+        '<path d="M32 13v38M13 32h38M18.5 18.5l27 27M45.5 18.5l-27 27" '
+        'stroke="#f5fffc" stroke-linecap="round" stroke-width="4"/>'
+        '</svg>'
+    ),
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 try:
@@ -735,7 +744,7 @@ st.markdown("""
         background: transparent;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 1000px) {
         [data-testid="stMainBlockContainer"] {
             padding: 1.2rem 1rem 6rem;
         }
@@ -769,15 +778,40 @@ st.markdown("""
         }
     }
 
+    @media (min-width: 601px) and (max-width: 900px) {
+        .welcome-flow {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .welcome-step:nth-child(odd) {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .welcome-step:nth-child(even) {
+            padding-left: 1.1rem;
+            border-left: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        }
+
+        .welcome-step:nth-child(n + 3) {
+            border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        }
+    }
+
     @media (max-width: 480px) {
         .hero-card {
             min-height: 0;
-            padding: 1.5rem;
-            border-radius: 22px;
+            gap: 1.1rem;
+            padding: 1.25rem;
+            border-radius: 20px;
         }
 
-        .hero-title {
-            font-size: clamp(2.25rem, 12vw, 3.1rem);
+        .hero-card h1.hero-title {
+            font-size: clamp(1.9rem, 8vw, 2.4rem);
+        }
+
+        .welcome-section h2.welcome-heading {
+            font-size: clamp(1.35rem, 6vw, 1.55rem);
         }
     }
 </style>
@@ -995,7 +1029,6 @@ total_mensagens = len(st.session_state.mensagens)
 total_caracteres = sum(len(m["content"]) for m in st.session_state.mensagens)
 carga = min(1.0, max(total_caracteres / 8000, total_mensagens / 30))
 carga_percentual = round(carga * 100)
-posicao_indicador = min(98, max(2, carga_percentual))
 
 faixas_cor = [
     (0.0, (46, 160, 67)),
@@ -1087,7 +1120,7 @@ if st.session_state.desambiguacao_pendente:
             )
             escolher_resposta = st.form_submit_button(
                 "Usar esta resposta",
-                use_container_width=True,
+                width="stretch",
             )
 
         if escolher_resposta:
@@ -1119,12 +1152,12 @@ if st.session_state.confirmacao_pendente:
     confirmar_match = confirmar_coluna.button(
         "👍 Sim, serve",
         key=f"confirmar_{st.session_state.session_id}",
-        use_container_width=True,
+        width="stretch",
     )
     negar_match = negar_coluna.button(
         "👎 Não, ensinar outra",
         key=f"negar_{st.session_state.session_id}",
-        use_container_width=True,
+        width="stretch",
     )
 
     if confirmar_match or negar_match:

@@ -1,4 +1,5 @@
 # Ambiente virtual do Python
+.venv/
 venv/
 
 # Cache e arquivos compilados do Python
